@@ -1,0 +1,150 @@
+{
+ "results": {
+  "Константа (доля единиц)": 0.5,
+  "Правило: 1 − EXT_SOURCE_2": 0.6593,
+  "LogReg (исходные признаки)": 0.75098,
+  "LogReg (+ новые признаки)": 0.75289,
+  "Random Forest (+ новые признаки)": 0.7518,
+  "LightGBM (исходные признаки)": 0.75978,
+  "LightGBM (+ новые признаки)": 0.76783,
+  "LightGBM (FE, без нулевой важности)": 0.76783,
+  "LightGBM (FE, без признаков дома)": 0.76799,
+  "LightGBM (FE + отбор + тюнинг)": 0.77142,
+  "LightGBM (тюнинг, lr=0.02)": 0.77121
+ },
+ "cv_auc": 0.76864,
+ "fold_auc": [
+  0.7647,
+  0.7757,
+  0.76624,
+  0.77118,
+  0.76549
+ ],
+ "best_params": {
+  "subsample_freq": 1,
+  "subsample": 0.8,
+  "reg_lambda": 10.0,
+  "num_leaves": 63,
+  "min_child_samples": 200,
+  "max_depth": 8,
+  "colsample_bytree": 0.7
+ },
+ "fe_table": [
+  {
+   "Модель": "LogReg",
+   "Без новых признаков": 0.75098,
+   "С новыми признаками": 0.75289,
+   "Прирост": 0.00191
+  },
+  {
+   "Модель": "LightGBM",
+   "Без новых признаков": 0.75978,
+   "С новыми признаками": 0.76783,
+   "Прирост": 0.00805
+  }
+ ],
+ "ablation": [
+  {
+   "Убранная группа": "Финансовые отношения",
+   "AUC без группы": 0.76,
+   "Вклад группы": 0.00783
+  },
+  {
+   "Убранная группа": "Пропуски и документы",
+   "AUC без группы": 0.7671,
+   "Вклад группы": 0.00073
+  },
+  {
+   "Убранная группа": "Стаж / возраст",
+   "AUC без группы": 0.76758,
+   "Вклад группы": 0.00025
+  },
+  {
+   "Убранная группа": "EXT_SOURCE агрегаты",
+   "AUC без группы": 0.76943,
+   "Вклад группы": -0.0016
+  }
+ ],
+ "zero_imp": [
+  "FLAG_EMP_PHONE",
+  "FLAG_MOBIL",
+  "REG_REGION_NOT_LIVE_REGION",
+  "FLAG_DOCUMENT_7",
+  "EMERGENCYSTATE_MODE",
+  "FONDKAPREMONT_MODE",
+  "FLAG_DOCUMENT_2",
+  "FLAG_DOCUMENT_4",
+  "FLAG_DOCUMENT_9",
+  "FLAG_DOCUMENT_14",
+  "FLAG_DOCUMENT_20",
+  "FLAG_DOCUMENT_10",
+  "FLAG_DOCUMENT_12",
+  "FLAG_DOCUMENT_17",
+  "FLAG_DOCUMENT_15",
+  "DAYS_EMPLOYED_ANOM"
+ ],
+ "top_features": [
+  "EXT_SOURCE_MEAN",
+  "ORGANIZATION_TYPE",
+  "CREDIT_TERM",
+  "EXT_SOURCE_3",
+  "GOODS_CREDIT_RATIO",
+  "EXT_SOURCE_MIN",
+  "DAYS_BIRTH",
+  "DAYS_EMPLOYED",
+  "EXT_SOURCE_1",
+  "AMT_ANNUITY"
+ ],
+ "search": [
+  {
+   "subsample": 0.8,
+   "reg_lambda": 10,
+   "num_leaves": 63,
+   "min_child_samples": 200,
+   "max_depth": 8,
+   "colsample_bytree": 0.7,
+   "n_trees": 326,
+   "AUC": 0.77142
+  },
+  {
+   "subsample": 0.8,
+   "reg_lambda": 5,
+   "num_leaves": 15,
+   "min_child_samples": 200,
+   "max_depth": 6,
+   "colsample_bytree": 0.7,
+   "n_trees": 833,
+   "AUC": 0.77118
+  },
+  {
+   "subsample": 1.0,
+   "reg_lambda": 5,
+   "num_leaves": 63,
+   "min_child_samples": 200,
+   "max_depth": 8,
+   "colsample_bytree": 0.5,
+   "n_trees": 324,
+   "AUC": 0.77057
+  },
+  {
+   "subsample": 0.7,
+   "reg_lambda": 5,
+   "num_leaves": 15,
+   "min_child_samples": 50,
+   "max_depth": 8,
+   "colsample_bytree": 0.3,
+   "n_trees": 856,
+   "AUC": 0.77052
+  },
+  {
+   "subsample": 0.8,
+   "reg_lambda": 0,
+   "num_leaves": 31,
+   "min_child_samples": 200,
+   "max_depth": -1,
+   "colsample_bytree": 0.3,
+   "n_trees": 310,
+   "AUC": 0.7705
+  }
+ ]
+}
