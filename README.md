@@ -1,6 +1,6 @@
 # Home Credit Default Risk
 
-Экзаменационный проект по курсу Data Analytics and Mining 2026. Делал один: Tislenko Sergei Sergeevich, EDU HSE. Всё, что есть в репозитории (анализ, признаки, модели, презентация), моё.
+Экзаменационный проект по курсу Data Analytics and Mining 2026. Делал один: Tislenko Sergei Sergeevich, EDU HSE. 
 
 ## Что за задача
 
